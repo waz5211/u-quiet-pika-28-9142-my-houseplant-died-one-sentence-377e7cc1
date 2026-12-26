@@ -10,6 +10,9 @@ SENTENCE = (
     "better company."
 )
 
+ENTRY_FILENAME = "entry.txt"
+MAX_SENTENCE_CHARS = 200
+
 
 def output_dir() -> Path:
     configured = os.environ.get("OUTPUT_DIR")
@@ -22,9 +25,13 @@ def output_dir() -> Path:
 
 
 def main() -> None:
+    if len(SENTENCE) > MAX_SENTENCE_CHARS:
+        raise ValueError(
+            f"Sentence is {len(SENTENCE)} chars, over the {MAX_SENTENCE_CHARS}-char limit"
+        )
     directory = output_dir()
     directory.mkdir(parents=True, exist_ok=True)
-    (directory / "entry.txt").write_text(SENTENCE + "\n", encoding="utf-8")
+    (directory / ENTRY_FILENAME).write_text(SENTENCE + "\n", encoding="utf-8")
     print(SENTENCE)
 
 
